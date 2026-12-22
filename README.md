@@ -30,4 +30,6 @@ The .deb will be in `packages/`. GitHub builds it on every push too.
 
 ---
 
-The comments in the code are in Polish, sorry not sorry. Not affiliated with Google or YouTube.
+The comments in the code are in Polish, sorry not sorry :D Not affiliated with Google or YouTube.
+
+MIT License
