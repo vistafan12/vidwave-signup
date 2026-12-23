@@ -101,6 +101,8 @@ static NSString *VWRewrite(NSString *string) {
         prefixes = [[NSArray alloc] initWithObjects:@"accounts.google.com/o/oauth2/",
             @"www.googleapis.com/oauth2/", @"www.googleapis.com/userinfo/",
             @"www.google.com/youtube/accounts/", @"www.google.com/accounts/", @"gdata.youtube.com/",
+            // podpowiedzi pod wyszukiwarka, inaczej kazda literka leci do google
+            @"suggestqueries.google.com/complete/",
             // od 2.1 apka tu pyta o adres filmu, starsze maja go od razu na liscie
             @"youtubei.googleapis.com/youtubei/", @"www.googleapis.com/youtubei/", @"www.youtube.com/youtubei/", nil];
     });
