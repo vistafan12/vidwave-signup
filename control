@@ -1,8 +1,8 @@
 Package: me.vidwave.signin
 Name: VidWave Sign-In
-Version: 1.2.1
+Version: 1.3.0
 Architecture: iphoneos-arm
-Description: Sign in to VidWave in Google's YouTube app 1.0-2.0 with an app password. Works next to TubeRepair.
+Description: Sign in to VidWave in Google's YouTube app 1.0-2.2 and YouTube Capture with an app password. Works next to TubeRepair.
 Maintainer: VidWave
 Author: VidWave
 Section: Tweaks

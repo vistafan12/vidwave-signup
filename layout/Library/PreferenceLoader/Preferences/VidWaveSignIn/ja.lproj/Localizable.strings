@@ -4,3 +4,5 @@
 "Search suggestions" = "検索候補";
 "Help and terms pages" = "ヘルプと利用規約";
 "What you switch off goes to Google again. Close the YouTube app completely and open it again after a change." = "オフにした項目は再びGoogleに接続します。変更後はYouTubeアプリを完全に終了して、開き直してください。";
+"Secure connection" = "安全な接続";
+"The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load." = "動画リスト、ログイン、アップロードが暗号化されます。先にSafariでgdata.vidwave.me/certを開いて証明書をインストールしないと、何も読み込めません。";

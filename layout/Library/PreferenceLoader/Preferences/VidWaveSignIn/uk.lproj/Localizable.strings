@@ -4,3 +4,5 @@
 "Search suggestions" = "Підказки під час пошуку";
 "Help and terms pages" = "Довідка й умови";
 "What you switch off goes to Google again. Close the YouTube app completely and open it again after a change." = "Те, що ви вимкнете, знову працюватиме через Google. Після зміни повністю закрийте застосунок YouTube і відкрийте його знову.";
+"Secure connection" = "Захищене з'єднання";
+"The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load." = "Список відео, вхід і завантаження шифруються. Спершу відкрийте gdata.vidwave.me/cert у Safari і встановіть сертифікат, інакше нічого не завантажиться.";

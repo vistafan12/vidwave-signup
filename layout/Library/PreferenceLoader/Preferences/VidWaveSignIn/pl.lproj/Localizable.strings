@@ -4,3 +4,5 @@
 "Search suggestions" = "Podpowiedzi wyszukiwania";
 "Help and terms pages" = "Strony pomocy i regulaminu";
 "What you switch off goes to Google again. Close the YouTube app completely and open it again after a change." = "To, co wyłączysz, znowu pójdzie do Google. Po zmianie zamknij całkiem aplikację YouTube i otwórz ją ponownie.";
+"Secure connection" = "Bezpieczne połączenie";
+"The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load." = "Lista filmów, logowanie i wysyłanie są szyfrowane. Najpierw otwórz w Safari gdata.vidwave.me/cert i zainstaluj certyfikat, inaczej nic się nie wczyta.";

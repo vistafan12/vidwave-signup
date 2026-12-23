@@ -4,3 +4,5 @@
 "Search suggestions" = "搜索建议";
 "Help and terms pages" = "帮助和条款页面";
 "What you switch off goes to Google again. Close the YouTube app completely and open it again after a change." = "关闭的项目会重新连接 Google。更改后，请完全关闭 YouTube 应用，然后重新打开。";
+"Secure connection" = "安全连接";
+"The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load." = "视频列表、登录和上传都会加密。请先在 Safari 中打开 gdata.vidwave.me/cert 并安装证书，否则无法加载任何内容。";

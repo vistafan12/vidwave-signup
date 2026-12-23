@@ -65,6 +65,24 @@
 			<key>label</key>
 			<string>Help and terms pages</string>
 		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>me.vidwave.signin</string>
+			<key>key</key>
+			<string>https</string>
+			<key>label</key>
+			<string>Secure connection</string>
+		</dict>
 	</array>
 </dict>
 </plist>

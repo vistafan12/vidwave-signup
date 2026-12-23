@@ -1,4 +1,5 @@
 // VidWave Sign-In - logowanie do VidWave w starej apce YouTube od Google (com.google.ios.youtube)
+// i wysylanie filmow z YouTube Capture (com.google.ios.capture)
 // apka chce gadac z Google, a my ja podpinamy pod gdata.vidwave.me. reszte robi serwer
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
@@ -10,7 +11,8 @@
 #import <substrate.h>
 
 static NSString *const VWHost = @"gdata.vidwave.me";
-static NSString *const VWOrigin = @"http://gdata.vidwave.me";
+// https tylko jak ktos to wlaczy, bo stary iOS nie zna naszego certyfikatu (gdata.vidwave.me/cert)
+static NSString *VWOrigin = @"http://gdata.vidwave.me";
 
 #define SEND(type, ...) ((type (*)(id, SEL, ##__VA_ARGS__))objc_msgSend)
 
@@ -36,11 +38,11 @@ static BOOL VWContains(NSString *string, const char *part) {
 static BOOL ourSuggestions = YES;
 static BOOL ourPages = YES;
 
-// jak nikt nic nie klikal, to pliku jeszcze nie ma i wszystko jest wlaczone
-static BOOL VWSwitch(NSString *key) {
+// jak nikt nic nie klikal, to pliku jeszcze nie ma
+static BOOL VWSwitch(NSString *key, BOOL normally) {
     NSDictionary *prefs = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/me.vidwave.signin.plist"];
     id value = [prefs objectForKey:key];
-    return value ? [value boolValue] : YES;
+    return value ? [value boolValue] : normally;
 }
 
 #pragma mark Addresses
@@ -99,7 +101,7 @@ static NSString *VWUnwrap(NSString *string) {
     return nil;
 }
 
-// zwykle http, bo stary iOS nie umie nowego TLS.
+// zwykle po http, bo stary iOS bez certyfikatu nie wejdzie na https.
 // dlatego logowanie jest tylko na haslo do aplikacji, nie na to glowne
 static NSString *VWRewrite(NSString *string) {
     if (!VWContains(string, "google") && !VWContains(string, "youtube.com")) {
@@ -121,6 +123,8 @@ static NSString *VWRewrite(NSString *string) {
         prefixes = [[NSArray alloc] initWithObjects:@"accounts.google.com/o/oauth2/",
             @"www.googleapis.com/oauth2/", @"www.googleapis.com/userinfo/",
             @"www.google.com/youtube/accounts/", @"www.google.com/accounts/", @"gdata.youtube.com/",
+            // tu Capture wysyla filmy
+            @"uploads.gdata.youtube.com/",
             // podpowiedzi pod wyszukiwarka, inaczej kazda literka leci do google
             @"suggestqueries.google.com/complete/",
             // od 2.1 apka tu pyta o adres filmu, starsze maja go od razu na liscie
@@ -312,7 +316,7 @@ static void hAuthorize(id self, SEL _cmd, NSMutableURLRequest *request, id handl
 
 #pragma mark Settings
 
-// linki w ustawieniach, tez po http, bo iOS 6 nie zna naszego certyfikatu
+// linki w ustawieniach
 static id hTerms(id self, SEL _cmd) {
     return [NSURL URLWithString:[VWOrigin stringByAppendingString:@"/app/terms"]];
 }
@@ -443,7 +447,7 @@ static void VWRestore(CFNotificationCenterRef center, void *observer, CFStringRe
 
 // ktos nas wylaczyl albo ma w TubeRepair inny serwer niz nasz? to sie nie wpierdalamy
 static BOOL VWEnabled(void) {
-    if (!VWSwitch(@"enabled")) {
+    if (!VWSwitch(@"enabled", YES)) {
         return NO;
     }
     NSDictionary *prefs = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/bag.xml.tuberepairpreference.plist"];
@@ -454,8 +458,11 @@ static BOOL VWEnabled(void) {
 __attribute__((constructor)) static void VWLoad(void) {
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
     if (VWEnabled()) {
-        ourSuggestions = VWSwitch(@"suggestions");
-        ourPages = VWSwitch(@"pages");
+        ourSuggestions = VWSwitch(@"suggestions", YES);
+        ourPages = VWSwitch(@"pages", YES);
+        if (VWSwitch(@"https", NO)) {
+            VWOrigin = @"https://gdata.vidwave.me";
+        }
         Class url = [NSURL class];
         VWHook(object_getClass(url), @selector(URLWithString:), (IMP)hURL, (IMP *)&oURL);
         VWHook(object_getClass(url), @selector(URLWithString:relativeToURL:), (IMP)hURLBase, (IMP *)&oURLBase);
@@ -487,7 +494,8 @@ __attribute__((constructor)) static void VWLoad(void) {
         CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, VWRestore,
             (CFStringRef)UIApplicationDidFinishLaunchingNotification, NULL,
             CFNotificationSuspensionBehaviorDeliverImmediately);
-        NSLog(@"[VidWave] YouTube %@: page %d, http %d, advice %d, sso %d, links %d, list %d, menu %d, window %d",
+        NSLog(@"[VidWave] %@ %@: page %d, http %d, advice %d, sso %d, links %d, list %d, menu %d, window %d",
+            [[NSBundle mainBundle] bundleIdentifier],
             [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"],
             page, all, advice, sso, links, list, menu, popoverOriginal != NULL);
     }
