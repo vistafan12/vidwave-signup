@@ -123,8 +123,6 @@ static NSString *VWRewrite(NSString *string) {
         prefixes = [[NSArray alloc] initWithObjects:@"accounts.google.com/o/oauth2/",
             @"www.googleapis.com/oauth2/", @"www.googleapis.com/userinfo/",
             @"www.google.com/youtube/accounts/", @"www.google.com/accounts/", @"gdata.youtube.com/",
-            // tu Capture wysyla filmy
-            @"uploads.gdata.youtube.com/",
             // podpowiedzi pod wyszukiwarka, inaczej kazda literka leci do google
             @"suggestqueries.google.com/complete/",
             // od 2.1 apka tu pyta o adres filmu, starsze maja go od razu na liscie
@@ -138,6 +136,11 @@ static NSString *VWRewrite(NSString *string) {
     }
     if (!rest) {
         return string;
+    }
+    // filmy z Capture zawsze po https, nawet jak przelacznik jest wylaczony.
+    // bez certyfikatu nie pojdzie i tak ma byc
+    if ([rest hasPrefix:@"uploads.gdata.youtube.com/"]) {
+        return [@"https://gdata.vidwave.me" stringByAppendingString:[rest substringFromIndex:25]];
     }
     for (NSString *prefix in prefixes) {
         if ([rest hasPrefix:prefix]) {

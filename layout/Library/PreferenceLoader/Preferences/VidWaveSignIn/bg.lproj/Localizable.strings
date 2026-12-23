@@ -5,4 +5,4 @@
 "Help and terms pages" = "Помощ и условия";
 "What you switch off goes to Google again. Close the YouTube app completely and open it again after a change." = "Това, което изключиш, отново ще минава през Google. След промяна затвори напълно приложението YouTube и го отвори пак.";
 "Secure connection" = "Защитена връзка";
-"The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load." = "Списъкът с видеа, входът и качването са шифровани. Първо отвори gdata.vidwave.me/cert в Safari и инсталирай сертификата, иначе нищо няма да се зареди.";
+"The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load. Uploads from YouTube Capture always need the certificate." = "Списъкът с видеа, входът и качването са шифровани. Първо отвори gdata.vidwave.me/cert в Safari и инсталирай сертификата, иначе нищо няма да се зареди. Качването от YouTube Capture винаги изисква сертификата.";

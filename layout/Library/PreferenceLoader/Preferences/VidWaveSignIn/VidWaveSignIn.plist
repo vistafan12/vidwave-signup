@@ -69,7 +69,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load.</string>
+			<string>The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load. Uploads from YouTube Capture always need the certificate.</string>
 		</dict>
 		<dict>
 			<key>cell</key>

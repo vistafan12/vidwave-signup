@@ -5,4 +5,4 @@
 "Help and terms pages" = "Ayuda y condiciones";
 "What you switch off goes to Google again. Close the YouTube app completely and open it again after a change." = "Lo que desactives volverá a usar Google. Después de un cambio, cierra del todo la app de YouTube y ábrela de nuevo.";
 "Secure connection" = "Conexión segura";
-"The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load." = "La lista de vídeos, el inicio de sesión y las subidas van cifrados. Primero abre gdata.vidwave.me/cert en Safari e instala el certificado, o no se cargará nada.";
+"The video list, sign-in and uploads are encrypted. First open gdata.vidwave.me/cert in Safari and install the certificate, or nothing will load. Uploads from YouTube Capture always need the certificate." = "La lista de vídeos, el inicio de sesión y las subidas van cifrados. Primero abre gdata.vidwave.me/cert en Safari e instala el certificado, o no se cargará nada. Las subidas desde YouTube Capture siempre necesitan el certificado.";
