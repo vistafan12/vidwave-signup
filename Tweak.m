@@ -29,11 +29,28 @@ static BOOL VWContains(NSString *string, const char *part) {
     return text && strcasestr(text, part) != NULL;
 }
 
+#pragma mark Switches
+
+// przelaczniki z Ustawien telefonu (layout/.../VidWaveSignIn.plist).
+// czytane raz na starcie, wiec po zmianie trzeba ubic apke
+static BOOL ourSuggestions = YES;
+static BOOL ourPages = YES;
+
+// jak nikt nic nie klikal, to pliku jeszcze nie ma i wszystko jest wlaczone
+static BOOL VWSwitch(NSString *key) {
+    NSDictionary *prefs = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/me.vidwave.signin.plist"];
+    id value = [prefs objectForKey:key];
+    return value ? [value boolValue] : YES;
+}
+
 #pragma mark Addresses
 
 // regulamin, prywatnosc i pomoc -> nasze strony. patrzymy tylko na host i sciezke,
 // zeby szukanie slowa "help" dalej bylo szukaniem
 static NSString *VWPage(NSString *string) {
+    if (!ourPages) {
+        return nil;
+    }
     NSArray *halves = [string componentsSeparatedByString:@"://"];
     if ([halves count] < 2 || ![[halves objectAtIndex:0] hasPrefix:@"http"]) {
         return nil;
@@ -94,6 +111,9 @@ static NSString *VWRewrite(NSString *string) {
     NSString *page = VWPage(string);
     if (page) {
         return page;
+    }
+    if (!ourSuggestions && VWContains(string, "suggestqueries.")) {
+        return string;
     }
     static NSArray *prefixes = nil;
     static dispatch_once_t once;
@@ -421,8 +441,11 @@ static void VWRestore(CFNotificationCenterRef center, void *observer, CFStringRe
     }
 }
 
-// ktos ma w TubeRepair inny serwer niz nasz? to sie nie wpierdalamy
+// ktos nas wylaczyl albo ma w TubeRepair inny serwer niz nasz? to sie nie wpierdalamy
 static BOOL VWEnabled(void) {
+    if (!VWSwitch(@"enabled")) {
+        return NO;
+    }
     NSDictionary *prefs = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/bag.xml.tuberepairpreference.plist"];
     id server = [prefs objectForKey:@"URLEndpoint"];
     return ![server isKindOfClass:[NSString class]] || ![server length] || VWContains(server, "gdata.vidwave.me");
@@ -431,6 +454,8 @@ static BOOL VWEnabled(void) {
 __attribute__((constructor)) static void VWLoad(void) {
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
     if (VWEnabled()) {
+        ourSuggestions = VWSwitch(@"suggestions");
+        ourPages = VWSwitch(@"pages");
         Class url = [NSURL class];
         VWHook(object_getClass(url), @selector(URLWithString:), (IMP)hURL, (IMP *)&oURL);
         VWHook(object_getClass(url), @selector(URLWithString:relativeToURL:), (IMP)hURLBase, (IMP *)&oURLBase);
@@ -449,7 +474,7 @@ __attribute__((constructor)) static void VWLoad(void) {
             @selector(authorizeRequest:handler:delegate:didFinishSelector:), (IMP)hAuthorize, (IMP *)&oAuthorize);
         VWHook(objc_getClass("SSOAuthorizationImpl"), @selector(shouldAuthorizeAllRequests), (IMP)hAllSSO,
             (IMP *)&oAllSSO);
-        int links = VWSettings();
+        int links = ourPages ? VWSettings() : 0;
         BOOL list = VWHook(objc_getClass("YTGDataService"),
             @selector(makeMySubscriptionsRequest:responseBlock:errorBlock:), (IMP)hSubscriptions, (IMP *)&oSubscriptions)
             && VWHook(objc_getClass("YTGuideFeedController"), @selector(handleEntries:), (IMP)hEntries, (IMP *)&oEntries);
