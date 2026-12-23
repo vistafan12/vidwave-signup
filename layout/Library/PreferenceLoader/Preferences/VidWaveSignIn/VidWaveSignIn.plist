@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>entry</key>
+	<dict>
+		<key>cell</key>
+		<string>PSLinkCell</string>
+		<key>icon</key>
+		<string>VidWaveSignIn.png</string>
+		<key>label</key>
+		<string>VidWave Sign-In</string>
+	</dict>
+	<key>title</key>
+	<string>VidWave Sign-In</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Turn this off to use the YouTube app with Google or another service. Sign out in the app first.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>me.vidwave.signin</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Use VidWave</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Replace with VidWave</string>
+			<key>footerText</key>
+			<string>What you switch off goes to Google again. Close the YouTube app completely and open it again after a change.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>me.vidwave.signin</string>
+			<key>key</key>
+			<string>suggestions</string>
+			<key>label</key>
+			<string>Search suggestions</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>me.vidwave.signin</string>
+			<key>key</key>
+			<string>pages</string>
+			<key>label</key>
+			<string>Help and terms pages</string>
+		</dict>
+	</array>
+</dict>
+</plist>
