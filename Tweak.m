@@ -449,6 +449,62 @@ static void VWRestore(CFNotificationCenterRef center, void *observer, CFStringRe
 }
 
 // ktos nas wylaczyl albo ma w TubeRepair inny serwer niz nasz? to sie nie wpierdalamy
+#pragma mark Capture
+
+// Capture po wyslaniu daje do udostepnienia youtu.be/ID, a pod tym ID na youtube nic nie ma.
+// raz to jest NSURL, raz moze byc zwykly tekst, wiec oddajemy to samo co przyszlo
+static id VWShareLink(id link) {
+    BOOL isURL = [link isKindOfClass:[NSURL class]];
+    NSString *string = isURL ? [link absoluteString] : link;
+    if (!VWContains(string, "youtu.be/")) {
+        return link;
+    }
+    NSString *ours = [@"https://vidwave.me/watch?v=" stringByAppendingString:[string lastPathComponent]];
+    return isURL ? (id)[NSURL URLWithString:ours] : (id)ours;
+}
+
+static id (*oVideoLink)(id, SEL);
+static id hVideoLink(id self, SEL _cmd) {
+    return VWShareLink(oVideoLink(self, _cmd));
+}
+
+static id (*oAssetLink)(id, SEL);
+static id hAssetLink(id self, SEL _cmd) {
+    return VWShareLink(oAssetLink(self, _cmd));
+}
+
+static id (*oManagerLink)(id, SEL, id);
+static id hManagerLink(id self, SEL _cmd, id asset) {
+    return VWShareLink(oManagerLink(self, _cmd, asset));
+}
+
+// google sie walnal: lista prywatnosci (i jakosci) jest z GOOCheckboxContentViewObject, a odznaczanie szuka
+// GOOCheckboxCellObject. nic nie znajduje i ptaszki zostaja przy kazdej kliknietej opcji. no to odznaczamy sami
+static void VWUncheck(id section) {
+    NSArray *rows = nil;
+    object_getInstanceVariable(section, "_viewObjects", (void **)&rows);
+    if (![rows isKindOfClass:[NSArray class]]) {
+        return;
+    }
+    for (id row in rows) {
+        if ([row respondsToSelector:@selector(setChecked:)]) {
+            SEND(void, BOOL)(row, @selector(setChecked:), NO);
+        }
+    }
+}
+
+static void (*oPrivacyRows)(id, SEL);
+static void hPrivacyRows(id self, SEL _cmd) {
+    oPrivacyRows(self, _cmd);
+    VWUncheck(self);
+}
+
+static void (*oQualityRows)(id, SEL);
+static void hQualityRows(id self, SEL _cmd) {
+    oQualityRows(self, _cmd);
+    VWUncheck(self);
+}
+
 static BOOL VWEnabled(void) {
     if (!VWSwitch(@"enabled", YES)) {
         return NO;
@@ -490,6 +546,16 @@ __attribute__((constructor)) static void VWLoad(void) {
             && VWHook(objc_getClass("YTGuideFeedController"), @selector(handleEntries:), (IMP)hEntries, (IMP *)&oEntries);
         BOOL menu = VWHook(objc_getClass("YTGuideViewController_iPhone"), @selector(guideViewDidMaximize:),
             (IMP)hMaximize, (IMP *)&oMaximize);
+        // 2.0.2 ma KUVideo, 1.2.0 ma KUAsset i KUShareManager
+        VWHook(objc_getClass("KUVideo"), @selector(ytURL), (IMP)hVideoLink, (IMP *)&oVideoLink);
+        VWHook(objc_getClass("KUAsset") ?: objc_getClass("KUAsset20130429"), @selector(ytURL),
+            (IMP)hAssetLink, (IMP *)&oAssetLink);
+        VWHook(object_getClass(objc_getClass("KUShareManager")), @selector(URLForAsset:), (IMP)hManagerLink,
+            (IMP *)&oManagerLink);
+        VWHook(objc_getClass("KUPrivacyTableViewSection"), @selector(uncheckAllRows), (IMP)hPrivacyRows,
+            (IMP *)&oPrivacyRows);
+        VWHook(objc_getClass("KUUploadSettingsTableSection"), @selector(uncheckAllRows), (IMP)hQualityRows,
+            (IMP *)&oQualityRows);
         CFNotificationCenterAddObserver(CFNotificationCenterGetLocalCenter(), NULL, VWForeground,
             (CFStringRef)UIApplicationWillEnterForegroundNotification, NULL,
             CFNotificationSuspensionBehaviorDeliverImmediately);
